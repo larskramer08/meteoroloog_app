@@ -17,14 +17,13 @@ class NederlandPagina extends StatefulWidget {
   @override
   State<NederlandPagina> createState() => _NederlandPaginaState();
 }
-
+// apikey
 class _NederlandPaginaState extends State<NederlandPagina> {
   static const String _feedUrl =
       'https://rdsa.knmi.nl/abcws/event/query?format=rss&limit=30';
 
   List<Aardbeving> _aardbevingen = [];
   bool _laden = true;
-  String? _fout;
 
   @override
   void initState() {
@@ -70,11 +69,11 @@ class _NederlandPaginaState extends State<NederlandPagina> {
       });
     } catch (e) {
       setState(() {
-        _fout = e.toString();
         _laden = false;
       });
     }
   }
+  // kleurcode
   Color _kleurVoorKracht(String magnitude) {
     double kracht = double.tryParse(magnitude) ?? 0;
     if (kracht >= 2.5) return Colors.red;

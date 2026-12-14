@@ -72,19 +72,18 @@ class HomeTab extends StatefulWidget {
   @override
   State<HomeTab> createState() => _HomeTabState();
 }
-
+// apikey
 class _HomeTabState extends State<HomeTab> {
-  static const String _apiSleutel = 'JOUW_API_SLEUTEL_HIER';
+  static const String _apiSleutel = 'fff8fe8bda08e2622ab0451f0be60825';
   String _plaats = '';
   double? _temperatuur;
-  String? _fout;
 
   @override
   void initState() {
     super.initState();
     _haalWeerOp();
   }
-
+// foto kiezen en selecteren
   final ImagePicker _kiezer = ImagePicker();
   XFile? _foto;
 
@@ -109,7 +108,7 @@ class _HomeTabState extends State<HomeTab> {
       );
     }
   }
-
+// temperatuur ophalen en toestemming voor locatie vragen
   Future<void> _haalWeerOp() async {
     try {
       bool locatieAan = await Geolocator.isLocationServiceEnabled();
@@ -143,10 +142,10 @@ class _HomeTabState extends State<HomeTab> {
       });
     } catch (e) {
       setState(() {
-        _fout = e.toString();
       });
     }
   }
+  // laden
   @override
   Widget build(BuildContext context) {
     if (_temperatuur == null) {

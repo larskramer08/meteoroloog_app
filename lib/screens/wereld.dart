@@ -17,21 +17,20 @@ class WereldPagina extends StatefulWidget {
   @override
   State<WereldPagina> createState() => _WereldPaginaState();
 }
-
+// apikey
 class _WereldPaginaState extends State<WereldPagina> {
   static const String _feedUrl =
       'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson';
 
   List<WereldAardbeving> _aardbevingen = [];
   bool _laden = true;
-  String? _fout;
 
   @override
   void initState() {
     super.initState();
     _haalAardbevingenOp();
   }
-
+// zorgt ervoor dat het 2 digits zijn, dus bjiv 1,3/4,2/3,9.
   String _tweeCijfers(int getal) {
     return getal.toString().padLeft(2, '0');
   }
@@ -53,6 +52,7 @@ class _WereldPaginaState extends State<WereldPagina> {
         double magnitude = (eigenschappen['mag'] as num?)?.toDouble() ?? 0;
         String plaats = eigenschappen['place'] ?? 'Onbekend';
 
+        // zorgt voor de datum + tijd
         DateTime tijd =
         DateTime.fromMillisecondsSinceEpoch(eigenschappen['time']);
         String datum = '${_tweeCijfers(tijd.day)}-${_tweeCijfers(tijd.month)}-'
@@ -67,12 +67,12 @@ class _WereldPaginaState extends State<WereldPagina> {
       });
     } catch (e) {
       setState(() {
-        _fout = e.toString();
         _laden = false;
       });
     }
   }
 
+  // kleurcode
   Color _kleurVoorKracht(double magnitude) {
     if (magnitude >= 6) return Colors.red;
     if (magnitude >= 5) return Colors.orange;
