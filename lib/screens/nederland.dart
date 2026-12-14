@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart';
-
+// types
 class Aardbeving {
   final String plaats;
   final String magnitude;

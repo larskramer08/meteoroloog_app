@@ -135,7 +135,7 @@ class _HomeTabState extends State<HomeTab> {
       final data = jsonDecode(antwoord.body);
       double temp = (data['main']['temp'] as num).toDouble();
       String plaats = data['name'];
-
+      // temperatuur en plaats
       setState(() {
         _temperatuur = temp;
         _plaats = plaats;
