@@ -40,6 +40,7 @@ class _HoofdPaginaState extends State<HoofdPagina> {
     WereldPagina(), //2
   ];
 
+  // navigatiebalk
   @override
   Widget build(BuildContext context) {
     return Scaffold(
